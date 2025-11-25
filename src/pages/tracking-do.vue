@@ -91,7 +91,7 @@
               small
             >
               <div class="text-body-2">
-                <span class="font-weight-bold">{{ riwayat.waktu }}</span> -
+                <span class="font-weight-bold" v-text="riwayat.waktu"></span> -
                 {{ riwayat.keterangan }}
               </div>
             </v-timeline-item>

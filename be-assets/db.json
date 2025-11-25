@@ -82,7 +82,7 @@
       "lokasiRak": "R1-A3",
       "harga": 65000,
       "qty": 28,
-      "safety": 20,
+      "safety": 25,
       "catatanHTML": "<em>Edisi 2024, cetak ulang</em>",
       "id": "8f67"
     },
@@ -94,7 +94,7 @@
       "lokasiRak": "R1-A4",
       "harga": 60000,
       "qty": 7,
-      "safety": 15,
+      "safety": 25,
       "catatanHTML": "<strong>Cover baru</strong>",
       "id": "4627"
     },
@@ -106,7 +106,7 @@
       "lokasiRak": "R3-B2",
       "harga": 80000,
       "qty": 12,
-      "safety": 10,
+      "safety": 25,
       "catatanHTML": "Butuh <u>pendingin</u> untuk kit basah",
       "id": "82e1"
     },
@@ -118,7 +118,7 @@
       "lokasiRak": "R2-C1",
       "harga": 55000,
       "qty": 2,
-      "safety": 8,
+      "safety": 25,
       "catatanHTML": "Stok <i>menipis</i>, prioritaskan reorder",
       "id": "f3c2"
     }

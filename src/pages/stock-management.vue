@@ -95,6 +95,9 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
+          <v-btn v-show="editedItem.kode !== ''" color="red darken-1" text @click="resetFields">
+            Reset
+          </v-btn>
           <v-btn color="red darken-1" text @click="closeModal">
             Batal
           </v-btn>
@@ -260,6 +263,8 @@
         listUpbjj: [],
         listKategori: [],
         search: '',
+        minimumStock: 25,
+        timeoutId: null,
       }
     },
     computed: {
@@ -270,12 +275,58 @@
         return this.edited ? 'Edit' : 'Simpan'
       },
     },
+    watch: {
+      // search (newVal) {
+      //   if (newVal != '' || newVal.length === 0) {
+      //     clearTimeout(this.timeoutId)
+
+      //     if (newVal === '') {
+      //       this.onLoad()
+      //       return
+      //     }
+
+      //     this.timeoutId = setTimeout(() => {
+      //       this.onLoad()
+      //     }, 500)
+      //   }
+      // },
+      'editedItem.kategori' (newKategori) {
+        switch (newKategori) {
+          case 'Praktikum':
+            this.editedItem.lokasiRak = 'R1-PRKT'
+            break
+          case 'MK Wajib':
+            this.editedItem.lokasiRak = 'R1-WAJIB'
+            break
+          case 'MK Pilihan':
+            this.editedItem.lokasiRak = 'R1-PLHN'
+            break
+          case 'Problem-Based':
+            this.editedItem.lokasiRak = 'R1-PRBS'
+            break
+          default:
+            this.editedItem.lokasiRak = ''
+        }
+      },
+      'editedItem.safety' (newSafety) {
+        clearTimeout(this.timeoutId)
+        this.timeoutId = setTimeout(() => {
+          if (newSafety < this.minimumStock) {
+            alert('Safety stock yang dimasukkan terlalu rendah!')
+          }
+        }, 1000)
+      },
+    },
     mounted () {
       this.onLoad()
       this.onLoadUpbjj()
       this.onLoadKategori()
     },
     methods: {
+      resetFields () {
+        this.editedItem = { ...defaultItem }
+        this.$refs.form.resetValidation()
+      },
       closeModal () {
         this.dialog = false
         this.$refs.form.resetValidation()
